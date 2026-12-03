@@ -1,15 +1,357 @@
 ---
-// productos.astro · Catálogo completo → ruta "/productos"
+// src/pages/index.astro · Página de inicio
 import Layout from "../layouts/Layout.astro";
-import ProductCard from "../components/ProductCard.astro";
-import { productos } from "../data/productos.js";
+
+const pilares = [
+  {
+    etiqueta: "Hecho a mano",
+    titulo: "Tradición del Austro",
+    descripcion:
+      "Trabajamos directamente con talleres familiares de Cuenca, Gualaceo, Sígsig y Chordeleg para preservar técnicas ancestrales.",
+  },
+  {
+    etiqueta: "Comercio justo",
+    titulo: "Apoyo al artesano local",
+    descripcion:
+      "Cada pieza refleja horas de dedicación y asegura una remuneración justa para quienes mantienen vivo nuestro patrimonio cultural.",
+  },
+  {
+    etiqueta: "Envíos locales",
+    titulo: "Directo a tu puerta",
+    descripcion:
+      "Entregas rápidas y seguras dentro de Cuenca con precios transparentes e IVA incluido en todo nuestro catálogo.",
+  },
+];
+
+const categoriasDestacadas = [
+  { nombre: "Sombreros", lugar: "Tejidos en Sígsig" },
+  { nombre: "Cerámica", lugar: "Motivos cañaris de Cuenca" },
+  { nombre: "Joyería", lugar: "Filigrana de Chordeleg" },
+  { nombre: "Textiles", lugar: "Macanas en ikat de Gualaceo" },
+];
 ---
 
-<Layout titulo="Productos" descripcion="Catálogo completo de artesanías de Tienda Austro">
-  <h1>Catálogo</h1>
-  <p class="contador">Mostrando {productos.length} productos</p>
+<Layout title="Inicio | Tienda Austro">
+  <main class="inicio">
+    <!-- Sección Principal (Hero) -->
+    <section class="hero">
+      <span class="badge">Artesanías del Sur del Ecuador</span>
+      <h1>El arte y la tradición del Austro en cada pieza</h1>
+      <p class="subtitulo">
+        Descubre sombreros de paja toquilla, cerámica esmaltada, filigrana en
+        plata y textiles tejidos a mano por maestros artesanos de nuestra región.
+      </p>
+      <div class="acciones">
+        <a href="/productos" class="btn-primario">Explorar catálogo</a>
+        <a href="#nosotros" class="btn-secundario">Conocer nuestra historia</a>
+      </div>
+    </section>
 
-  <div class="grilla">
-    {productos.map((producto) => <ProductCard {...producto} />)}
-  </div>
+    <!-- Sección Sobre la tienda -->
+    <section id="nosotros" class="sobre-nosotros">
+      <div class="texto-historia">
+        <span class="etiqueta-seccion">Nuestra esencia</span>
+        <h2>¿De qué trata Tienda Austro?</h2>
+        <p>
+          <strong>Tienda Austro</strong> nació como una vitrina digital dedicada a
+          difundir la riqueza artesanal de la provincia del Azuay y sus cantones
+          vecinos. Reunimos piezas auténticas cargadas de historia, diseño y
+          cultura.
+        </p>
+        <p>
+          Desde el tejido fino de la paja toquilla hasta la técnica ancestral
+          del <em>ikat</em> en las macanas, cada artículo cuenta la historia de
+          quienes lo elaboran con sus propias manos.
+        </p>
+      </div>
+
+      <div class="tarjeta-datos">
+        <div class="dato">
+          <strong>100%</strong>
+          <span>Elaboración artesanal</span>
+        </div>
+        <div class="dato">
+          <strong>4 cantones</strong>
+          <span>Cuenca, Sígsig, Gualaceo y Chordeleg</span>
+        </div>
+        <div class="dato">
+          <strong>IVA 15%</strong>
+          <span>Incluido en todos los precios</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilares / Valores -->
+    <section class="pilares">
+      {
+        pilares.map((item) => (
+          <article class="tarjeta-pilar">
+            <span class="pill">{item.etiqueta}</span>
+            <h3>{item.titulo}</h3>
+            <p>{item.descripcion}</p>
+          </article>
+        ))
+      }
+    </section>
+
+    <!-- Categorías disponibles -->
+    <section class="categorias">
+      <div class="cabecera-categorias">
+        <h2>Nuestras especialidades</h2>
+        <a href="/productos" class="enlace-ver-todo">Ver los 6 productos →</a>
+      </div>
+      <div class="grid-categorias">
+        {
+          categoriasDestacadas.map((cat) => (
+            <a href="/productos" class="item-categoria">
+              <strong>{cat.nombre}</strong>
+              <span>{cat.lugar}</span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
 </Layout>
+
+<style>
+  .inicio {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 1rem;
+    color: #2b211a;
+  }
+
+  /* Hero */
+  .hero {
+    background-color: #f6ead6;
+    border-radius: 20px;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: #ebd6b7;
+    color: #7c4d12;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+    line-height: 1.2;
+    margin: 0 auto 1rem;
+    max-width: 700px;
+    color: #2b211a;
+  }
+
+  .subtitulo {
+    max-width: 620px;
+    margin: 0 auto 2rem;
+    color: #5c4d42;
+    font-size: 1.05rem;
+    line-height: 1.6;
+  }
+
+  .acciones {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primario {
+    background-color: #a64428;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-primario:hover {
+    background-color: #8c371f;
+  }
+
+  .btn-secundario {
+    background-color: #ffffff;
+    color: #2b211a;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    border: 1px solid #dfd3c3;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn-secundario:hover {
+    background-color: #faf6f0;
+  }
+
+  /* Sobre nosotros */
+  .sobre-nosotros {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+
+  .etiqueta-seccion {
+    color: #a64428;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .texto-historia h2 {
+    font-size: 1.75rem;
+    margin: 0.4rem 0 1rem;
+  }
+
+  .texto-historia p {
+    color: #5c4d42;
+    line-height: 1.65;
+    margin: 0 0 1rem;
+  }
+
+  .tarjeta-datos {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 1.75rem;
+    box-shadow: 0 4px 14px rgba(43, 33, 26, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .dato {
+    border-bottom: 1px solid #f0e8dc;
+    padding-bottom: 1rem;
+  }
+
+  .dato:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .dato strong {
+    display: block;
+    font-size: 1.4rem;
+    color: #a64428;
+  }
+
+  .dato span {
+    font-size: 0.9rem;
+    color: #5c4d42;
+  }
+
+  /* Pilares */
+  .pilares {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .tarjeta-pilar {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 14px rgba(43, 33, 26, 0.06);
+  }
+
+  .pill {
+    display: inline-block;
+    background-color: #e4efed;
+    color: #2c666e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  .tarjeta-pilar h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+  }
+
+  .tarjeta-pilar p {
+    margin: 0;
+    color: #5c4d42;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  /* Categorías */
+  .cabecera-categorias {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .cabecera-categorias h2 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .enlace-ver-todo {
+    color: #a64428;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .enlace-ver-todo:hover {
+    text-decoration: underline;
+  }
+
+  .grid-categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+  }
+
+  .item-categoria {
+    background-color: #ffffff;
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-decoration: none;
+    color: #2b211a;
+    box-shadow: 0 4px 12px rgba(43, 33, 26, 0.05);
+    transition: transform 0.15s ease;
+  }
+
+  .item-categoria:hover {
+    transform: translateY(-3px);
+  }
+
+  .item-categoria strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .item-categoria span {
+    font-size: 0.85rem;
+    color: #5c4d42;
+  }
+
+  @media (max-width: 768px) {
+    .sobre-nosotros {
+      grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+    }
+  }
+</style>
