@@ -62,4 +62,32 @@ export const productos = [
     descripcion: "Bolso tejido, resistente y perfecto para el mercado.",
     destacado: false,
   },
-];  
+  // --- 3 PRODUCTOS NUEVOS (PARTE B) ---
+  {
+    id: 7,
+    nombre: "Café de altura del Austro",
+    categoria: "Gastronomía", // Categoría nueva
+    precio: 12.5,
+    imagen: "/img/cafe.jpg",
+    descripcion: "Café molido de fincas locales con notas suaves y aromáticas.",
+    destacado: true,
+  },
+  {
+    id: 8,
+    nombre: "Miel pura de montaña",
+    categoria: "Gastronomía",
+    precio: 9.0,
+    imagen: "/img/miel.jpg",
+    descripcion: "Miel multiflora cosechada de forma artesanal en el sur del país.",
+    destacado: false,
+  },
+  {
+    id: 9,
+    nombre: "Cinturón trenzado de cuero",
+    categoria: "Accesorios",
+    precio: 26.0,
+    imagen: "/img/cinturon.png",
+    descripcion: "Elaborado en cuero resistente con hebilla metálica clásica.",
+    destacado: false,
+  },
+];
